@@ -8,10 +8,11 @@ import (
 )
 
 var (
-  ErrEmptyList      = errors.New("cannot remove an element from an empty list")
+  ErrEmptyList      = errors.New("impossible operation on empty list")
   ErrValueNotFound  = errors.New("value not found in the list")
   ErrNodeNotFound  = errors.New("node not found in the list")
   ErrInvalidIndex   = errors.New("invalid index")
+	ErrNilPointer = errors.New("can't use nil as a pointer")
 )
 
 
@@ -28,6 +29,7 @@ func New[T comparable]() *LinkedList[T] {
 }
 
 //TODO realize sort method and merge algorihm
+//TODO write tests
 
 //* Insert methods
 func (ll *LinkedList[T]) AddFirst(value T) {
@@ -55,6 +57,10 @@ func (ll *LinkedList[T]) AddAfterNode(value T, sn *node.Node[T]) error {
 		return ErrEmptyList
 	}
 
+	if sn == nil {
+		return ErrNilPointer
+	}
+
 	if ll.tail == sn {
 		ll.AddLast(value)
 		return nil
@@ -66,7 +72,6 @@ func (ll *LinkedList[T]) AddAfterNode(value T, sn *node.Node[T]) error {
 		if current == sn {
 			nn.Next = current.Next
 			current.Next = nn
-			
 			return nil
 		}
 		current = current.Next
@@ -249,10 +254,6 @@ func (ll *LinkedList[T]) Concat(other *LinkedList[T]) {
 		ll.tail.Next = other.head
 		ll.tail = other.tail
 	}	
-}
-
-func (ll *LinkedList[T]) Sort(f func(a, b T) bool) {
-
 }
 
 func (ll *LinkedList[T]) isEmpty() bool {

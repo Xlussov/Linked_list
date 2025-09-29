@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"sort"
 
 	linkedlist "github.com/Xlussov/Linked_list/linked_list"
 	"github.com/Xlussov/Linked_list/node"
@@ -10,84 +11,43 @@ import (
 
 
 func main() {
-	ll := linkedlist.New[int]()
-
-	ll.AddFirst(10)
-	ll.AddFirst(20)
-	ll.AddFirst(30)
-	ll.AddFirst(20)
-	ll.AddFirst(40)
-	ll.AddFirst(30)
-
-	
-	// ll.AddLast(10)
-	// ll.AddLast(20)
-	// ll.AddLast(30)
-
-
-	// _, _ = ll.RemoveFirst()
-	// _, _ = ll.RemoveFirst()
-	// _, _ = ll.RemoveFirst()
-
-	// val, err := ll.RemoveFirst()
-	// if err != nil {
-	// 	fmt.Println(err)
-	// }
-	// fmt.Println(val)
-
-	// _, _ = ll.RemoveLast()
-	// _, _ = ll.RemoveLast()
-	// _, _ = ll.RemoveLast()
-
-	// node, _ := ll.FindNode(20)
-	// ll.Print()
-
-
-	// if err := ll.AddAfterNode(44, node); err != nil {
-	// 	fmt.Println(err)
-	// }
-
-	// fmt.Println(node)
-
-	// nodes := ll.FindAll(10)
-	// fmt.Println(nodes)
-
-	// err := ll.RemoveAt(node)
-	// if err != nil {
-	// 	fmt.Println(err)
-	// }
-
-
-
-
-	// err = ll.Remove(20)
-	// if err != nil {
-	// 	fmt.Println(err)
-	// }
-
-	ll.ForEachNode(func(node *node.Node[int]) {
-		fmt.Println(node.Value)
-	})
-	fmt.Println(ll)
-
-
-
 	ll1 := linkedlist.New[int]()
+	ll1.AddLast(1)
+	ll1.AddLast(5)
+	ll1.AddLast(7)
+	ll1.AddLast(10)
+	ll1.AddLast(3)
 
-	ll1.AddFirst(10)
-	ll1.AddFirst(20)
-	ll1.AddFirst(30)
-	ll1.Print()	
-		
 	ll2 := linkedlist.New[int]()
-
-	ll2.AddFirst(40)
-	ll2.AddFirst(50)
-	ll2.AddFirst(60)
-
-	ll1.Concat(ll2)
-	ll1.Print()	
+	ll2.AddLast(2)
+	ll2.AddLast(6)
+	ll2.AddLast(8)
+	ll2.AddLast(11)
+	ll2.AddLast(0)
 
 
-	// ll.Print()	
+	list1 := []int{}
+	ll1.ForEachNode(func(node *node.Node[int]) {
+		list1 = append(list1, node.Value)
+	})
+	sort.Slice(list1, func(i, j int) bool {
+		return list1[i] < list1[j]
+	})
+	
+
+	list2 := []int{}
+	ll2.ForEachNode(func(node *node.Node[int]) {
+		list2 = append(list2, node.Value)
+	})
+	sort.Slice(list2, func(i, j int) bool {
+		return list1[i] < list1[j]
+	})
+
+	sortedList := append(list1, list2...)
+
+	sort.Slice(sortedList, func(i, j int) bool {
+		return sortedList[i] < sortedList[j]
+	})
+		
+	fmt.Println(sortedList)
 }
